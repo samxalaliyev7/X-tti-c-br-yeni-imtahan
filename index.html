@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xətti cəbr imtahanı - mətn mərhələ 1</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)'], ['$', '$']] }, svg: { fontCache: 'global' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script src="questions-data.js"></script>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--text:#0f172a;--muted:#64748b;--blue:#2563eb;--yellow:#fbbf24;--border:#dbe4f0;--green:#16a34a;--red:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI","Noto Sans",Arial,sans-serif}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--border);z-index:5;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+h1{font-size:21px;margin:0}.sub{color:var(--muted);font-size:14px;margin-top:3px}
+.timer{background:#111827;color:#fff;border-radius:14px;padding:12px 18px;font-size:22px;font-weight:900;display:flex;gap:10px;align-items:center}
+.hourglass{animation:spin 2.2s linear infinite;display:inline-block}@keyframes spin{0%,45%{transform:rotate(0)}50%,95%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}
+.wrap{max-width:1280px;margin:18px auto;padding:0 14px;display:grid;grid-template-columns:1fr 310px;gap:16px}
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 6px 20px rgba(15,23,42,.05)}
+.login{max-width:610px;margin:28px auto}
+label{font-weight:800;display:block;margin:13px 0 7px}
+input{width:100%;padding:14px;border:1px solid var(--border);border-radius:14px;font-size:16px}
+.btn{border:0;border-radius:14px;padding:13px 18px;background:var(--blue);color:#fff;font-size:16px;font-weight:900;cursor:pointer}
+.btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.ghost{background:#fff;color:#111827;border:1px solid var(--border)}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}
+.pill{display:inline-flex;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:8px 12px;font-weight:900}
+.question{font-size:22px;line-height:1.55;padding:18px;border:1px solid var(--border);border-radius:16px;background:#fff;margin-bottom:14px}
+.options{display:grid;gap:12px}
+.option{display:flex;gap:12px;align-items:center;border:2px solid var(--border);border-radius:16px;padding:16px 18px;min-height:58px;font-size:20px;line-height:1.45;cursor:pointer;background:#fff}
+.option:hover{border-color:#93c5fd;background:#eff6ff}
+.option.selected{border-color:#2563eb;background:#eff6ff}
+.radio{width:22px;height:22px;border:2px solid #94a3b8;border-radius:50%;flex:0 0 auto}
+.option.selected .radio{border:7px solid #2563eb}
+.nav{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto}
+.navgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.navbtn{border:1px solid var(--border);background:#fff;border-radius:10px;height:39px;font-weight:900;cursor:pointer}
+.navbtn.done{background:var(--blue);color:#fff}
+.navbtn.seen{background:var(--yellow);color:#111827}
+.navbtn.current{outline:3px solid #93c5fd}
+.bottom{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:18px}
+.hidden{display:none!important}
+.humay{margin:14px 0 16px;padding:15px 17px;border-radius:18px;background:linear-gradient(135deg,#eef4ff,#fffaf2);border:1px solid #dbeafe;font-size:16px;font-weight:750;line-height:1.55}
+.tag{display:inline-flex;margin-right:9px;padding:6px 11px;border-radius:999px;background:#2563eb;color:#fff;font-size:13px;font-weight:900}
+.table{width:100%;border-collapse:collapse}.table th,.table td{padding:10px;border-bottom:1px solid var(--border);text-align:left}.table th{background:#f8fafc}
+.reviewitem{border:1px solid var(--border);border-radius:14px;padding:14px;margin:12px 0}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.nav{position:static}.question{font-size:19px}.option{font-size:18px}header{flex-direction:column;align-items:stretch}.timer{justify-content:center}}
+
+.leaderboard{margin-top:18px}
+.leaderboard table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#fff}
+.leaderboard th,.leaderboard td{padding:10px;border-bottom:1px solid var(--border);text-align:left;font-size:14px}
+.leaderboard th{background:#f8fafc;color:#334155}
+.leaderboard tr.mine{background:#eff6ff}
+.note{font-size:13px;color:var(--muted);line-height:1.45}
+@media(max-width:700px){.leaderboard table{display:block;overflow-x:auto;white-space:nowrap}.leaderboard th,.leaderboard td{font-size:12px}}
+
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Xətti cəbr və riyazi analiz</h1><div class="sub">Mətn/LaTeX formatı · yekun versiya: 249 sual · 120 dəqiqə</div></div>
+  <div class="timer"><span class="hourglass">⌛</span><span id="timer">120:00</span></div>
+</header>
+
+<section id="login" class="login card">
+  <h2>İmtahana giriş</h2>
+  <p class="sub">Yekun təmiz mətn/LaTeX versiyası: 249 sual artıq şəkil kimi yox, mətn/düstur kimi hazırlanıb.</p>
+  <label>Ad, soyad</label><input id="name" placeholder="məsələn: Samxal Əliyev">
+  <label>Qrup / qeyd</label><input id="group" placeholder="istəyə bağlı">
+  <div class="humay"><span class="tag">Qrup nümayəndəsi</span>Yatıb-qalxın, belə qrup nümayəndəniz olduğu üçün şükür edin. Yaxşı ki, varam! #Humay</div>
+  <button class="btn green" id="startBtn">İmtahana başla</button>
+</section>
+
+<section id="exam" class="wrap hidden">
+  <main class="card">
+    <div class="topline">
+      <div>
+        <span class="pill" id="qtitle">Sual 1 / 249</span>
+        <div class="sub" id="stat">Cavablanıb: 0 / 50 · Cavabsız keçilən: 0</div>
+      </div>
+      <button class="btn red" id="finishBtn">İmtahanı bitir</button>
+    </div>
+    <div class="question" id="qtext"></div>
+    <div class="options" id="options"></div>
+    <div class="bottom">
+      <button class="btn ghost" id="prevBtn">Əvvəlki</button>
+      <button class="btn ghost" id="skipBtn">Cavabsız növbəti</button>
+      <button class="btn" id="nextBtn">Növbəti</button>
+    </div>
+  </main>
+  <aside class="card nav">
+    <h2>Sual nömrələri</h2>
+    <p class="sub">Mavi - cavablanıb, sarı - baxılıb/cavabsız keçilib.</p>
+    <div class="navgrid" id="navgrid"></div>
+  </aside>
+</section>
+
+<section id="result" class="login card hidden">
+  <h2>Nəticə</h2>
+  <div id="resultText"></div>
+  <div id="leaderboard" class="leaderboard"></div>
+  <h3>Səhv və cavabsız suallar</h3>
+  <div id="review"></div>
+</section>
+
+<script>
+let order=[], answers={}, seen={}, idx=0, startTime=0, remain=120*60, tick=null, student={};
+const bank=window.QUESTION_BANK;
+
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function renderMath(){if(window.MathJax) MathJax.typesetPromise();}
+function fmt(s){let m=Math.floor(s/60), sec=s%60;return String(m).padStart(2,"0")+":"+String(sec).padStart(2,"0")}
+function prepare(){
+  order=shuffle(bank).map(q=>({...q, opts:shuffle(q.options.map((t,i)=>({t,correct:i===q.correct})))}));
+  answers={};seen={};idx=0;remain=120*60;startTime=Date.now();
+}
+function render(){
+  const q=order[idx]; seen[q.id]=true;
+  document.getElementById("qtitle").textContent=`Sual ${idx+1} / ${order.length} · Baza No: ${q.id}`;
+  document.getElementById("qtext").innerHTML=q.q;
+  const box=document.getElementById("options"); box.innerHTML="";
+  q.opts.forEach((o,i)=>{
+    const div=document.createElement("div");
+    div.className="option"+(answers[q.id]===i?" selected":"");
+    div.innerHTML=`<span class="radio"></span><span>${o.t}</span>`;
+    div.onclick=()=>{answers[q.id]=i; render(); setTimeout(()=>{ if(idx<order.length-1){idx++; render()} },350);};
+    box.appendChild(div);
+  });
+  renderNav(); renderStat(); renderMath();
+}
+function renderStat(){
+  const done=Object.keys(answers).length;
+  const skipped=Object.keys(seen).filter(id=>answers[id]===undefined).length;
+  document.getElementById("stat").textContent=`Cavablanıb: ${done} / ${order.length} · Cavabsız keçilən: ${skipped}`;
+}
+function renderNav(){
+  const nav=document.getElementById("navgrid"); nav.innerHTML="";
+  order.forEach((q,i)=>{
+    const b=document.createElement("button");
+    b.className="navbtn"+(answers[q.id]!==undefined?" done":seen[q.id]?" seen":"")+(i===idx?" current":"");
+    b.textContent=i+1; b.onclick=()=>{idx=i; render()};
+    nav.appendChild(b);
+  });
+}
+
+const LB_KEY='xetti_cebr_final_249_leaderboard_text_v1';
+function getLB(){try{return JSON.parse(localStorage.getItem(LB_KEY)||'[]')}catch(e){return []}}
+function setLB(rows){localStorage.setItem(LB_KEY,JSON.stringify(rows))}
+function sortLB(rows){return [...rows].sort((a,b)=>b.correct-a.correct || a.spent-b.spent || new Date(a.date)-new Date(b.date))}
+function saveLB(row){
+  let rows=getLB();
+  const key=(row.name+'|'+row.group).toLowerCase().trim();
+  const i=rows.findIndex(r=>(r.name+'|'+r.group).toLowerCase().trim()===key);
+  if(i>=0){
+    const old=rows[i];
+    if(row.correct>old.correct || (row.correct===old.correct && row.spent<old.spent)) rows[i]=row;
+  }else rows.push(row);
+  setLB(sortLB(rows));
+}
+function renderLB(currentName,currentGroup){
+  const rows=sortLB(getLB());
+  const box=document.getElementById('leaderboard');
+  if(!box) return;
+  if(!rows.length){box.innerHTML='';return}
+  const key=(currentName+'|'+currentGroup).toLowerCase().trim();
+  const my=rows.findIndex(r=>(r.name+'|'+r.group).toLowerCase().trim()===key);
+  box.innerHTML=`<h3>Reytinq cədvəli</h3>
+  <p class="note">Reytinq düzgün cavab sayına görə, bərabərlik olduqda isə imtahanı daha tez bitirməyə görə sıralanır. Bu statik GitHub Pages versiyasında nəticələr brauzer yaddaşında saxlanılır.</p>
+  ${my>=0?`<p><b>Sizin reytinq yeriniz:</b> ${my+1} / ${rows.length}</p>`:''}
+  <table><thead><tr><th>Yer</th><th>Tələbə</th><th>Düzgün</th><th>Səhv</th><th>Cavabsız</th><th>Vaxt</th><th>Tarix</th></tr></thead>
+  <tbody>${rows.slice(0,50).map((r,i)=>{
+    const mine=((r.name+'|'+r.group).toLowerCase().trim()===key);
+    return `<tr class="${mine?'mine':''}"><td>${i+1}</td><td><b>${r.name}</b><br><span class="sub">${r.group||''}</span></td><td><b>${r.correct}/${r.total}</b></td><td>${r.wrong}</td><td>${r.blank}</td><td>${fmt(r.spent)}</td><td>${new Date(r.date).toLocaleString('az-AZ')}</td></tr>`
+  }).join('')}</tbody></table>`;
+}
+function finish(){
+  clearInterval(tick);
+  let correct=0, wrong=0, blank=0, review=[];
+  order.forEach((q,i)=>{
+    const a=answers[q.id];
+    const rightIndex=q.opts.findIndex(o=>o.correct);
+    if(a===undefined){blank++; review.push({i:i+1,q,chosen:null,right:rightIndex});}
+    else if(q.opts[a].correct) correct++;
+    else {wrong++; review.push({i:i+1,q,chosen:a,right:rightIndex});}
+  });
+  const spent=Math.floor((Date.now()-startTime)/1000);
+  saveLB({name:student.name,group:student.group||'',correct,wrong,blank,total:order.length,spent,date:new Date().toISOString()});
+  document.getElementById("exam").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+  document.getElementById("resultText").innerHTML=`<p><b>${student.name}</b> · Düzgün: <b>${correct}/${order.length}</b> · Səhv: ${wrong} · Cavabsız: ${blank} · Vaxt: ${fmt(spent)}</p>`;
+  renderLB(student.name, student.group||'');
+  document.getElementById("review").innerHTML = review.map(r=>`<div class="reviewitem"><b>Sual ${r.i} · Baza ${r.q.id}</b><div>${r.q.q}</div><p>Seçilən: ${r.chosen===null?"Cavabsız":r.q.opts[r.chosen].t}</p><p>Düzgün: <b>${r.q.opts[r.right].t}</b></p></div>`).join("") || "<p>Səhv yoxdur.</p>";
+  renderMath();
+}
+document.getElementById("startBtn").onclick=()=>{
+  const name=document.getElementById("name").value.trim();
+  if(!name){alert("Ad, soyad yazın");return}
+  student={name,group:document.getElementById("group").value.trim()};
+  prepare();
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("exam").classList.remove("hidden");
+  tick=setInterval(()=>{remain--;document.getElementById("timer").textContent=fmt(remain);if(remain<=0)finish()},1000);
+  render();
+};
+document.getElementById("finishBtn").onclick=()=>{if(confirm("İmtahan bitsin?"))finish()};
+document.getElementById("nextBtn").onclick=()=>{if(idx<order.length-1){idx++;render()}};
+document.getElementById("prevBtn").onclick=()=>{if(idx>0){idx--;render()}};
+document.getElementById("skipBtn").onclick=()=>{seen[order[idx].id]=true;if(idx<order.length-1){idx++;render()}else render()};
+</script>
+</body>
+</html>
